@@ -119,6 +119,17 @@ export const STAGE2 = {
   startDistance: 0,
   cameraDistance: 12,
   cameraHeight: 6,
+  // ---- 駅に止まる合図（NORI-106） ----
+  /** 次に止まる駅の旗の大きさ（倍） */
+  nextFlagScale: 2,
+  /** 合図の輪を出す近さ・通り過ぎたあとに合図を出す長さ（次の駅の真ん中から、線路の上の m） */
+  signalRange: 60,
+  signalPassed: 30,
+  /** 「さがる」の合図の光る周期（s） */
+  signalPeriod: 2,
+  /** 合図の輪の大きさ（px）と、着いたあといっぱいの輪を見せる時間（s） */
+  signalRingSize: 80,
+  signalFullSeconds: 1,
   // ---- 景色と列車を増やす（NORI-59） ----
   /** 子どもが選べる列車（GLB の名前）。速さ・操作は3つとも同じ（見た目だけ） */
   trainChoices: ["train", "train-commuter", "train-bullet"],
