@@ -24,11 +24,11 @@ const EXEMPT_TYPES = new Set(["epic", "エピック"]);
 
 const isEmpty = (value) => value === undefined || value === null || value === "";
 
-// 一覧の形で欄を指す書き方（道具の定義。query は言葉で探す指定で、作成だけにある）
-const SELECTORS = ["id", "name", "key", "query"];
+// 一覧の形で欄を指す書き方（道具の定義。言葉で探す query は、どの欄に当たるか分からないので hasSprintField が止める）
+const SELECTORS = ["id", "name", "key"];
 /**
  * 欄の指定を [欄の名前（小文字）, 値] の並びにそろえる。形は 2 つある（2026-12-23 に道具の形が変わった）
- * 新しい形：[{ id か name か key か query, value }]、古い形：{ 欄の名前: 値 }
+ * 新しい形：[{ id か name か key, value }]、古い形：{ 欄の名前: 値 }
  */
 const fieldEntries = (fields) => {
   if (!fields || typeof fields !== "object") return [];
@@ -77,8 +77,11 @@ const noSprint = (value) =>
   value === false ||
   (Array.isArray(value) && value.length === 0) ||
   (typeof value === "string" && value.trim() === "");
+/** 欄を言葉で探す書き方（query）があるか。スプリントの欄に当たるかもしれないので、スプリントの指定として扱う */
+const hasQuery = (fields) =>
+  Array.isArray(fields) && fields.some((entry) => !isEmpty(entry?.query) && !noSprint(entry.value));
 const hasSprintField = (fields) =>
-  fieldEntries(fields).some(([key, value]) => SPRINT_KEYS.has(key) && !noSprint(value));
+  hasQuery(fields) || fieldEntries(fields).some(([key, value]) => SPRINT_KEYS.has(key) && !noSprint(value));
 /** 入れ子の中も含めて、スプリントの欄か sprintId に値があるか（executeWrite の inputs の形は操作ごとに違うため） */
 const hasSprintDeep = (value) => {
   if (!value || typeof value !== "object") return false;
@@ -149,7 +152,7 @@ const main = async () => {
   const messages = [];
   if (findSprintAssignment(input.tool_input).length > 0) {
     messages.push(
-      "Jira の課題を作るときに、スプリントを指定しています（sprint かスプリントの欄）。" +
+      "Jira の課題を作るときに、スプリントを指定しています（sprint かスプリントの欄。欄を query で探す書き方も、どの欄に当たるか分からないので止めます。id で書いてください）。" +
         "途中で見つけた課題は、今のスプリントに入れずバックログへ置きます（スプリント3のふりかえり I1・NORI-90）。" +
         "スプリントの指定を外して作り直してください。スプリントに入れたいときは、作ったあとでオーナーに聞き、オーナーが入れます。",
     );

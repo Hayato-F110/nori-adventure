@@ -327,6 +327,17 @@ describe("Hook：Jira の道具の新しい入力の形でも守る（NORI-90、
     expect(findSprintMove(write, { name: "editJiraIssue", inputs: { fields } })).toHaveLength(1);
   });
 
+  it.each([["sprint field"], ["スプリントの欄"], ["今の反復"]])(
+    "欄を言葉で探す書き方（query：%s）は、スプリントに当たるかもしれないので止める",
+    (query) => {
+      const input = listIssue([...fullList, { query, value: 7 }]);
+      expect(findSprintAssignment(input)).toHaveLength(1);
+      const result = runHook(create, input);
+      expect(result.status).toBe(2);
+      expect(result.stderr).toContain("query");
+    },
+  );
+
   it("遷移の sprint は止め、状態だけ移す・バックログへ戻す・スプリントの欄を空にするのは通す", () => {
     expect(findSprintMove(transition, { issueIdOrKey: "NORI-1", sprint: { id: "7" } })).toHaveLength(1);
     expect(runHook(transition, { issueIdOrKey: "NORI-1", sprint: { name: "NORI Sprint 6" } }).status).toBe(2);
