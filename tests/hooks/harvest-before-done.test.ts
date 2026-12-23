@@ -80,3 +80,23 @@ describe("Hook：完了に移す前に、刈り取りの表の結果が埋まっ
     expect(execFileSync("node", [hook], { input, encoding: "utf8" })).toBe("");
   });
 });
+
+// 2026-12-23：Jira の道具の入力の形が変わった（transition・targetStatus が { id か name }）
+describe("Hook：新しい入力の形の「完了」への遷移も見つける（2026-12-23）", () => {
+  it.each([
+    [{ transition: { id: "31" } }],
+    [{ transition: { name: "完了" } }],
+    [{ targetStatus: { id: "31" } }],
+    [{ targetStatus: { name: "完了" } }],
+  ])("%o は完了への遷移", (input) => {
+    expect(isDoneTransition(input)).toBe(true);
+  });
+
+  it.each([
+    [{ transition: { id: "21" } }],
+    [{ targetStatus: { name: "進行中" } }],
+    [{ assignToBacklog: true }],
+  ])("%o は完了への遷移ではない", (input) => {
+    expect(isDoneTransition(input)).toBe(false);
+  });
+});

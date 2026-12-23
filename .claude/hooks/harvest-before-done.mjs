@@ -68,10 +68,19 @@ export const findUnharvested = (plans, key) => {
   return reasons;
 };
 
-/** 「完了」に移す操作か */
-export const isDoneTransition = (toolInput) =>
-  String(toolInput?.transitionId ?? "") === DONE_TRANSITION_ID ||
-  String(toolInput?.transitionName ?? "") === DONE_NAME;
+/**
+ * 「完了」に移す操作か。道具の入力の形は 2 つある（2026-12-23 に変わった）
+ * 新しい形：transition・targetStatus が { id か name }（targetStatus の id も遷移の番号）、古い形：transitionId・transitionName
+ */
+export const isDoneTransition = (toolInput) => {
+  const { transition, targetStatus, transitionId, transitionName } = toolInput ?? {};
+  const ids = [transitionId, transition?.id, targetStatus?.id];
+  const names = [transitionName, transition?.name, targetStatus?.name];
+  return (
+    ids.some((id) => String(id ?? "").trim() === DONE_TRANSITION_ID) ||
+    names.some((name) => String(name ?? "").trim() === DONE_NAME)
+  );
+};
 
 const readStdin = async () => {
   const chunks = [];
