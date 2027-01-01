@@ -333,7 +333,7 @@ export const createStage2View = (
   const seaDepth = half - STAGE2.seaFromZ - STAGE2.beachWidth;
   const sea = new THREE.Mesh(
     new THREE.PlaneGeometry(groundSize, seaDepth).rotateX(-Math.PI / 2),
-    new THREE.MeshStandardMaterial({ color: 0x2f7fc1, roughness: 0.15, metalness: 0 }),
+    new THREE.MeshLambertMaterial({ color: 0x2f7fc1 }),
   );
   sea.name = "sea";
   sea.position.set(0, 0.04, half - seaDepth / 2);
