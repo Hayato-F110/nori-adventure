@@ -86,8 +86,9 @@ describe("CI（.github/workflows/ci.yml）", () => {
 describe("弱点が直った版より古い依存が lockfile に残っていない（脅威分析 S-02）", () => {
   // eslint の中で使う依存。自動の更新や lockfile の作り直しで、弱点のある版に戻ったら落とす。
   // 直った版：minimatch は GHSA-cf2h-pxjq-68xw・GHSA-c859-jr93-m5j4・GHSA-hqmv-qgp3-jx75、
+  // GHSA-p9q2-3w37-w9wr・GHSA-69rp-mmxg-f33g、
   // cross-spawn は GHSA-ghv9-86vm-4v8m・GHSA-m6qr-m48x-3xhh・GHSA-w3gc-668g-rf8f
-  const fixed = { minimatch: [11, 0, 8], "cross-spawn": [7, 1, 1] } as const;
+  const fixed = { minimatch: [11, 0, 25], "cross-spawn": [7, 1, 1] } as const;
   const lock = JSON.parse(read("package-lock.json")) as {
     packages: Record<string, { version?: string }>;
   };
