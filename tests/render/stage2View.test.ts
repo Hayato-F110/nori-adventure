@@ -104,7 +104,9 @@ describe("ステージ2の景色（NORI-59）", () => {
     const big = view.root.getObjectByName("big-mountain") as THREE.Mesh;
     expect((big.material as THREE.MeshBasicMaterial).fog).toBe(false);
     expect(Math.hypot(big.position.x, big.position.z)).toBeGreaterThan(330); // 霧の遠い端より遠い
-    expect(view.root.getObjectByName("sea")).toBeDefined();
+    const sea = view.root.getObjectByName("sea") as THREE.Mesh;
+    // 海は空の光を映さない素材。映す素材（MeshStandardMaterial）だと、three 0.188 から低画質で空の色がかぶって白っぽくなる
+    expect(sea.material).toBeInstanceOf(THREE.MeshLambertMaterial);
     expect(view.root.getObjectByName("beach")?.position.z).toBeGreaterThan(STAGE2.seaFromZ);
     expect(view.root.getObjectByName("clouds")?.children).toHaveLength(STAGE2.cloudCount);
   });
