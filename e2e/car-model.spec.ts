@@ -33,3 +33,7 @@ test(`車のモデル：${hasCar ? "GLB を読み込む" : "箱の車のまま"}
   // ないモデルを読みに行かない（404 を出さない）
   expect(requests.some((p) => p.endsWith(".glb"))).toBe(hasCar);
 });
+
+test("NORI-98 の確かめ：わざと落とす（car-model）", () => {
+  expect("落ちた").toBe("通った");
+});

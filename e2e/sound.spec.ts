@@ -220,3 +220,7 @@ test.describe("NORI-87：Esc", () => {
     expect(errors).toEqual([]);
   });
 });
+
+test("NORI-98 の確かめ：わざと落とす（sound）", () => {
+  expect("落ちた").toBe("通った");
+});

@@ -94,3 +94,7 @@ test("クリア：たからばこに着くと紙ふぶき、3 秒後に3つの�
   await expect(page.locator('#title [data-stage="4"] .title-star')).toBeVisible();
   expect(errors).toEqual([]);
 });
+
+test("NORI-98 の確かめ：わざと落とす（title）", () => {
+  expect("落ちた").toBe("通った");
+});

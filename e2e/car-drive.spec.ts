@@ -137,3 +137,7 @@ test("車が12秒走り、FPS とコンソールエラーを記録する", { tag
     ).toBeGreaterThanOrEqual(MIN_AVERAGE_FPS);
   }
 });
+
+test("NORI-98 の確かめ：わざと落とす（fps）", { tag: "@fps" }, () => {
+  expect("落ちた").toBe("通った");
+});
